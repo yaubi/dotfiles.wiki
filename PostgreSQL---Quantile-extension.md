@@ -45,5 +45,5 @@ Add extension to database:
 Test
 ----
 
-psql -c 'SELECT quantile(i, ARRAY[0.25, 0.5, 0.75]) FROM generate_series(1,1000) s(i);'
+    psql -c 'SELECT quantile(i, ARRAY[0.25, 0.5, 0.75]) FROM generate_series(1,1000) s(i);'
 
