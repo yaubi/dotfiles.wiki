@@ -1,7 +1,7 @@
 # Install PostgreSQL 9.2 with PostGIS on Ubuntu
 
 
-List dependencies:
+List packages status:
 
     dpkg -l geos* libgdal* postgis* postgresql*
 
