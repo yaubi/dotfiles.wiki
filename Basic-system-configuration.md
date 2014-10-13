@@ -1,0 +1,223 @@
+# Basic system configuration
+
+The following commands are to be run as _root_.
+
+## Set locales
+
+    dpkg-reconfigure locales
+    echo LANG="en_US.UTF-8" >  /etc/default/locale
+
+## Set timezone
+
+    dpkg-reconfigure tzdata  # select Europe, then Paris
+
+## Disable Mot-Of-The-Day
+
+    mv /etc/motd /etc/motd.orig
+
+## Upgrade system
+
+    apt-get update
+    apt-get dist-upgrade
+    apt-get autoremove --purge
+
+## Install additional tools and librairies
+
+    apt-get install build-essential checkinstall libtool autoconf automake m4
+    apt-get install libxml++2.6-2 libxslt1-dev
+
+    apt-get install tmux vim htop iotop tree colordiff zip uuid bc
+    apt-get install python-software-properties python-dev
+    apt-get install git mercurial subversion
+
+    apt-get install postfix apticron
+    apt-get install postgresql-client sqlite3
+
+## Increase attachment size limit
+
+    echo "message_size_limit = 26214400" >> /etc/postfix/main.cf
+
+## Set mail forwarding for root
+
+    echo "<user>@<domain>" > /root/.forward
+
+## Disable inode access time recording
+
+    vim /et/fstab  # add noatime option on applicable volumes
+    mount --all -o remount
+
+## Enable ACL
+
+    apt-get install acl
+    vim /etc/fstab  # add acl option on applicable volumes
+    mount --all -o remount
+
+## Share some directories between `adm` members
+
+    mkdir -p /root/bin
+
+    SCRIPT=/root/bin/set_permissions_for_shared_directory.sh
+    wget https://raw.github.com/yaubi/dotfiles/master/bin/set_permissions_for_shared_directory.sh -O $SCRIPT
+    chmod +x $SCRIPT
+
+    $SCRIPT adm /usr/src
+    $SCRIPT adm /var/log
+    $SCRIPT adm /var/backups
+
+## Generate asymetric key for root
+
+    ssh-keygen
+
+
+## Manage users
+
+### Production user
+
+    USERNAME=username
+
+Reserve uid 1000 for production user
+
+    adduser $USERNAME
+
+### Human user
+
+    USERNAME=<username>
+
+Create user
+
+    adduser $USERNAME
+    chmod 751 /home/$USERNAME
+
+Promote as admin
+
+    usermod -aG adm $USERNAME
+    usermod -aG sudo $USERNAME
+
+Give group read access to home directory
+
+    GROUP=<group>
+    HOME=/home/$USERNAME
+
+    chgrp -R $GROUP $HOME
+    chmod -R g+rX $HOME
+    find $HOME -type d -exec chmod g+s {} \;
+
+Protect critical files
+
+    chmod -R go-rwxs $HOME/.ssh/ $HOME/.pgpass
+
+
+## Version control configuration
+
+    cd /etc
+    git init
+
+    cd /usr/local/etc
+    git init
+
+Create a file `/etc/cron.d/backup` with the following content:
+
+    # System configuration revision control
+    0 0 * * * root cd /etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
+    0 0 * * * root cd /usr/local/etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
+
+## Configure backups
+
+Copy root key to backup server
+
+    ssh-copy-id <hostname>
+
+Get some useful scripts
+
+    mkdir -p /root/bin
+
+    SCRIPT=/root/bin/mail_rsync_output.sh
+    wget https://raw.github.com/yaubi/dotfiles/master/bin/mail_rsync_output.sh -O $SCRIPT
+    chmod +x $SCRIPT
+
+Create a file `/etc/cron.d/backup` with the following content:
+
+    MAILTO='root'
+    MAIL='/root/bin/mail_rsync_output.sh'
+    RSYNC='/usr/bin/rsync --archive --compress --delete-excluded --verbose --stats --human-readable'
+    HOST='hostname:/var/backups/<hostname>'
+
+    0 0 * * * root $RSYNC /etc/                  $HOST/etc/ | $MAIL -s '/etc/' $MAILTO
+    0 0 * * * root $RSYNC /usr/local/etc/        $HOST/usr/local/etc/ | $MAIL -s '/usr/local/etc/' $MAILTO
+    0 0 * * * root $RSYNC /var/log/              $HOST/var/log/ | $MAIL -s '/var/log/' $MAILTO
+    0 0 * * * root $RSYNC /root/                 $HOST/root/ --exclude-from=/root/.rsync_exclude | $MAIL -s '/root/' $MAILTO
+
+Update as needed and test it
+
+    SCRIPT=/root/bin/cron_runner.py
+    wget https://raw.github.com/yaubi/dotfiles/master/bin/cron_runner.py -O $SCRIPT
+    chmod +x  $SCRIPT
+    $SCRIPT /etc/cron.d/backup
+
+## Firewall
+
+<pre>
+sudo su -
+cat > /etc/init.d/firewall.sh
+(copy-paste file below)
+chmod +x /etc/init.d/firewall.sh
+</pre>
+
+<pre>
+#!/usr/bin/env sh
+# Set firewall rules
+
+FILEPATH=/etc/iptables.rules
+
+if [ "$1" = "save" ]; then
+    /sbin/iptables-save > $FILEPATH
+    echo "Firewall rules saved to $FILEPATH..."
+    exit
+fi
+
+if [ "$1" = "restore" ]; then
+    /sbin/iptables-restore &lt; $FILEPATH
+    echo "Firewall rules restored from $FILEPATH..."
+    exit
+fi
+
+# Flush all existing rules
+iptables -F
+
+if [ "$1" = "stop" ]; then
+    echo "Firewall disabled."
+    exit
+fi
+
+# Set default policy to DROP
+iptables -P INPUT DROP
+
+# Accept all connections from loopback interface
+iptables -A INPUT -i lo -j ACCEPT
+
+# Accept all traffic from existing connections
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# ICMP (ping)
+iptables -A INPUT -p icmp --icmp-type 8 -j ACCEPT
+
+# SSH
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+
+# Mosh
+iptables -A INPUT -p udp -s 78.109.90.198 --dport 60000:61000 -j ACCEPT  # from dev
+iptables -A INPUT -p udp -s 78.109.80.118 --dport 60000:61000 -j ACCEPT  # from office
+iptables -A INPUT -p udp -s 78.192.192.54 --dport 60000:61000 -j ACCEPT  # from Yoann's home
+
+# PostgreSQL
+iptables -A INPUT -p tcp -s 78.109.90.198 --dport 5432 -j ACCEPT  # from dev
+iptables -A INPUT -p tcp -s 78.109.80.118 --dport 5432 -j ACCEPT  # from office
+
+# Show current rules
+iptables -L
+
+</pre>
+
+## Reboot
+
+    reboot
