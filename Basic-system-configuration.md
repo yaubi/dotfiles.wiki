@@ -43,7 +43,7 @@ The following commands are to be run as _root_.
 
 ## Disable inode access time recording
 
-    vim /et/fstab  # add noatime option on applicable volumes
+    vim /etc/fstab  # add noatime option on applicable volumes
     mount --all -o remount
 
 ## Enable ACL
@@ -157,10 +157,10 @@ Update as needed and test it
 ## Firewall
 
 <pre>
-sudo su -
 cat > /etc/init.d/firewall.sh
 (copy-paste file below)
 chmod +x /etc/init.d/firewall.sh
+update-rc.d firewall.sh defaults
 </pre>
 
 <pre>
