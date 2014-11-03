@@ -61,6 +61,7 @@ The following commands are to be run as _root_.
     chmod +x $SCRIPT
 
     $SCRIPT adm /usr/src
+    $SCRIPT adm /usr/local/src
     $SCRIPT adm /var/log
     $SCRIPT adm /var/backups
 
