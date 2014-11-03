@@ -159,7 +159,7 @@ Update as needed and test it
 
 <pre>
 cat > /etc/init.d/firewall.sh
-(copy-paste file below)
+(copy-paste file below, then Ctrl+d)
 chmod +x /etc/init.d/firewall.sh
 update-rc.d firewall.sh defaults
 </pre>
