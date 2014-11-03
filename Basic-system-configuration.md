@@ -183,6 +183,7 @@ if [ "$1" = "restore" ]; then
 fi
 
 # Flush all existing rules
+iptables -P INPUT ACCEPT
 iptables -F
 
 if [ "$1" = "stop" ]; then
@@ -206,13 +207,10 @@ iptables -A INPUT -p icmp --icmp-type 8 -j ACCEPT
 iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
 # Mosh
-iptables -A INPUT -p udp -s 78.109.90.198 --dport 60000:61000 -j ACCEPT  # from dev
-iptables -A INPUT -p udp -s 78.109.80.118 --dport 60000:61000 -j ACCEPT  # from office
-iptables -A INPUT -p udp -s 78.192.192.54 --dport 60000:61000 -j ACCEPT  # from Yoann's home
+iptables -A INPUT -p udp --dport 60000:61000 -j ACCEPT
 
 # PostgreSQL
-iptables -A INPUT -p tcp -s 78.109.90.198 --dport 5432 -j ACCEPT  # from dev
-iptables -A INPUT -p tcp -s 78.109.80.118 --dport 5432 -j ACCEPT  # from office
+iptables -A INPUT -p tcp -s localhost --dport 5432 -j ACCEPT
 
 # Show current rules
 iptables -L
