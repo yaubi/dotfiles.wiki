@@ -105,7 +105,7 @@ Give group read access to home directory
 
 Protect critical files
 
-    chmod -R go-rwxs $HOME/.ssh/ $HOME/.pgpass
+    chmod -Rf go-rwxs $HOME/.ssh/ $HOME/.pgpass
 
 
 ## Version control configuration
