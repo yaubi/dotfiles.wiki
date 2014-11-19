@@ -96,7 +96,7 @@ Promote as admin
 
 Give group read access to home directory
 
-    GROUP=<group>
+    GROUP=users
     HOME=/home/$USERNAME
 
     chgrp -R $GROUP $HOME
