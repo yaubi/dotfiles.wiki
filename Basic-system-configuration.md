@@ -91,8 +91,9 @@ Create user
 
 Promote as admin
 
-    usermod -aG adm $USERNAME
+    usermod -aG users $USERNAME
     usermod -aG sudo $USERNAME
+    usermod -aG adm $USERNAME
 
 Give group read access to home directory
 
