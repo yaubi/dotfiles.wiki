@@ -26,7 +26,7 @@ The following commands are to be run as _root_.
     apt-get install build-essential checkinstall libtool autoconf automake m4
     apt-get install libxml++2.6-2 libxslt1-dev
 
-    apt-get install tmux vim htop iotop tree colordiff zip uuid bc ack-grep
+    apt-get install tmux vim htop iotop tree colordiff zip uuid bc ack-grep links
     apt-get install python-software-properties python-dev
     apt-get install git mercurial subversion
 
