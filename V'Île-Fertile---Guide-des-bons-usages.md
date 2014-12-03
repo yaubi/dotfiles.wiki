@@ -12,7 +12,7 @@ Pour les autres déchets, il devront, selon leur nature :
 
 ## Semis - Précautions concernant l'ouverture des sachets de graines
 
-La plupart du temps, nous ne semons pas la totalité des graines d'un sachet au même moment. Il est donc important, lorsqu'on ouvre un nouveau sachet de graine, de conserver l'indication de la plante auxquelles ces graines correspondent.
+La plupart du temps, nous ne semons pas la totalité des graines d'un sachet au même moment. Il est donc important, lorsqu'on ouvre un nouveau sachet de graines, de conserver l'indication de la plante auxquelles elles correspondent.
 
 Afin de protéger les graines de l'humidité et éviter d'en perdre trop si le sachet venait à tomber, il est également préférable de n'opérer qu'une petite ouverture, plutôt que d'ouvrir le sachet sur toute sa largeur.
 
