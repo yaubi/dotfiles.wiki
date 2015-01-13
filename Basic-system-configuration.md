@@ -34,6 +34,8 @@ The following commands are to be run as _root_.
     apt-get install postfix apticron
     apt-get install postgresql-client sqlite3
 
+    apt-get install ntp
+
 ## Increase attachment size limit
 
     echo "message_size_limit = 26214400" >> /etc/postfix/main.cf
