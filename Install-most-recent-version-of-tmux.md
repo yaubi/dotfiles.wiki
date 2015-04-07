@@ -1,6 +1,6 @@
 # Install Tmux from sources
 
-    mkdir -p /usr/local/src/tmux
+    mkdir -p /usr/local/src/tmux-1.9a
     cd !$
 
 Install dependencies:
