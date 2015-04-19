@@ -13,7 +13,8 @@ The following commands are to be run as _root_.
 
 ## Disable Mot-Of-The-Day
 
-    mv /etc/motd /etc/motd.orig
+    sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
+    mv /etc/motd /etc/motd.bkp 2>/dev/null
 
 ## Upgrade system
 
