@@ -26,11 +26,11 @@ The following commands are to be run as _root_.
 
     apt-get install build-essential checkinstall libtool autoconf automake m4
     apt-get install libxml++2.6-2 libxslt1-dev
-
-    apt-get install udisks smartmontools iotop ncdu
-    apt-get install htop procps nmap
-    apt-get install tmux vim tree colordiff zip uuid bc silversearcher-ag links
     apt-get install python-software-properties python-dev
+
+    apt-get install tmux vim tree links
+    apt-get install rand uuid bc silversearcher-ag colordiff xmlstarlet zip 
+    apt-get install htop procps iotop ncdu udisks smartmontools nmap
     apt-get install git mercurial subversion
 
     apt-get install postfix apticron
