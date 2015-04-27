@@ -14,7 +14,7 @@ The following commands are to be run as _root_.
 ## Sync date and time
 
     apt-get install ntp
-    sudo sed -i 's/\t\tlock_ntpdate/\t\tntpdate ntp.ubuntu.com \&\& hwclock --systohc  \# for supended virtual machine\n\t\tlock_ntpdate/' /etc/init.d/ntp
+    sed -i 's/\t\tlock_ntpdate/\t\tntpdate ntp.ubuntu.com \&\& hwclock --systohc  \# for supended virtual machine\n\t\tlock_ntpdate/' /etc/init.d/ntp
 
 ## Disable Mot-Of-The-Day
 
