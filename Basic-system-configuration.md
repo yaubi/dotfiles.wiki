@@ -11,6 +11,11 @@ The following commands are to be run as _root_.
 
     dpkg-reconfigure tzdata  # select Europe, then Paris
 
+## Sync date and time
+
+    apt-get install ntp
+    sudo sed -i 's/\t\tlock_ntpdate/\t\tntpdate ntp.ubuntu.com \&\& hwclock --systohc  \# for supended virtual machine\n\t\tlock_ntpdate/' /etc/init.d/ntp
+
 ## Disable Mot-Of-The-Day
 
     sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
@@ -35,8 +40,6 @@ The following commands are to be run as _root_.
 
     apt-get install postfix apticron
     apt-get install postgresql-client sqlite3
-
-    apt-get install ntp
 
 ## Increase attachment size limit
 
