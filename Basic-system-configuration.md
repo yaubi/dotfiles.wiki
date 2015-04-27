@@ -9,7 +9,8 @@ The following commands are to be run as _root_.
 
 ## Set timezone
 
-    dpkg-reconfigure tzdata  # select Europe, then Paris
+    echo "Europe/Paris" > /etc/timezone
+    dpkg-reconfigure --frontend noninteractive tzdata
 
 ## Sync date and time
 
