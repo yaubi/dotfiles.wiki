@@ -5,7 +5,7 @@ The following commands are to be run as _root_.
 ## Set locales
 
     dpkg-reconfigure locales
-    echo LANG="en_US.UTF-8" >  /etc/default/locale
+    echo LANG="en_US.UTF-8" > /etc/default/locale
 
 ## Set timezone
 
