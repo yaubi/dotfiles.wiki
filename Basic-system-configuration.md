@@ -2,6 +2,11 @@
 
 The following commands are to be run as _root_.
 
+## Disable Mot-Of-The-Day
+
+    sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
+    mv /etc/motd /etc/motd.bkp 2>/dev/null
+
 ## Set locales
 
     dpkg-reconfigure locales
@@ -16,11 +21,6 @@ The following commands are to be run as _root_.
 
     apt-get install ntp
     sed -i 's/\t\tlock_ntpdate/\t\tntpdate ntp.ubuntu.com \&\& hwclock --systohc  \# for supended virtual machine\n\t\tlock_ntpdate/' /etc/init.d/ntp
-
-## Disable Mot-Of-The-Day
-
-    sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
-    mv /etc/motd /etc/motd.bkp 2>/dev/null
 
 ## Upgrade system
 
@@ -44,10 +44,9 @@ The following commands are to be run as _root_.
     apt-get install htop procps iotop ncdu udisks smartmontools nmap
     apt-get install git mercurial subversion
 
-    apt-get install postfix apticron
     apt-get install postgresql-client sqlite3
 
-## Increase attachment size limit
+## Increase attachment size limit to 25MB
 
     echo "message_size_limit = 26214400" >> /etc/postfix/main.cf
 
