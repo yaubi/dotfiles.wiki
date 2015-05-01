@@ -28,6 +28,11 @@ The following commands are to be run as _root_.
     apt-get dist-upgrade
     apt-get autoremove --purge
 
+## Get notified by mail every sunday when updates are available
+
+    apt-get install postfix apticron
+    sed -i 's/^.*root/* * * * 0 root/' /etc/cron.d/apticron
+
 ## Install additional tools and librairies
 
     apt-get install build-essential checkinstall libtool autoconf automake m4
