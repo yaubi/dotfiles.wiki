@@ -222,12 +222,6 @@ iptables -A INPUT -p icmp --icmp-type 8 -j ACCEPT
 # SSH
 iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-# Mosh
-iptables -A INPUT -p udp --dport 60000:61000 -j ACCEPT
-
-# PostgreSQL
-iptables -A INPUT -p tcp -s localhost --dport 5432 -j ACCEPT
-
 # Show current rules
 iptables -L
 
