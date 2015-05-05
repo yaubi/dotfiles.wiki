@@ -30,7 +30,7 @@ The following commands are to be run as _root_.
 
 ## Get notified by mail every sunday when updates are available
 
-    apt-get install postfix apticron
+    apt-get install apticron
     sed -i 's/^.*root/* * * * 0 root/' /etc/cron.d/apticron
 
 ## Install additional tools and librairies
@@ -44,7 +44,7 @@ The following commands are to be run as _root_.
     apt-get install htop procps iotop ncdu udisks smartmontools nmap
     apt-get install git mercurial subversion
 
-    apt-get install postgresql-client sqlite3
+    apt-get install postfix postgresql-client sqlite3
 
 ## Increase attachment size limit to 25MB
 
