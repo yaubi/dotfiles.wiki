@@ -1,6 +1,6 @@
 # Install Tmux from sources
 
-    mkdir -p /usr/local/src/tmux-1.9a
+    mkdir -p /usr/local/src/tmux-2.0
     cd !$
 
 Install dependencies:
@@ -9,8 +9,8 @@ Install dependencies:
 
 Get Tmux sources:
 
-    wget -O tmux-1.9a.tar.gz http://sourceforge.net/projects/tmux/files/tmux/tmux-1.9/tmux-1.9a.tar.gz/download
-    tar xvzf tmux-1.9a.tar.gz
+    wget -O tmux-2.0.tar.gz http://sourceforge.net/projects/tmux/files/tmux/tmux-2.0/tmux-2.0.tar.gz/download
+    tar xvzf tmux-2.0.tar.gz
     cd tmux-*
 
 Install Tmux:
