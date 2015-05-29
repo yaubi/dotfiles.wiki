@@ -21,6 +21,8 @@ The following commands are to be run as _root_.
 
     apt-get install ntp
     sed -i 's/\t\tlock_ntpdate/\t\tntpdate ntp.ubuntu.com \&\& hwclock --systohc  \# for supended virtual machine\n\t\tlock_ntpdate/' /etc/init.d/ntp
+    echo 'ntpdate ntp.ubuntu.com' | tee /etc/cron.d/ntpdate
+    chmod +x /etc/cron.d/ntpdate
 
 ## Upgrade system
 
