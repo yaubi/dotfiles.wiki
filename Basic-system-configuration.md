@@ -7,6 +7,10 @@ The following commands are to be run as _root_.
     sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
     mv /etc/motd /etc/motd.bkp 2>/dev/null
 
+## Disable additional ttys
+
+    sed -i 's/^ACTIVE_CONSOLES="\/dev\/tty\[1-6\]"/ACTIVE_CONSOLES="\/dev\/tty1"/' /etc/default/console-setup
+
 ## Set locales
 
     dpkg-reconfigure locales
