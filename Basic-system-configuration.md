@@ -204,6 +204,11 @@ if [ "$1" = "restore" ]; then
     exit
 fi
 
+if [ "$1" = "status" ]; then
+    iptables -L
+    exit
+fi
+
 # Flush all existing rules
 iptables -P INPUT ACCEPT
 iptables -F
