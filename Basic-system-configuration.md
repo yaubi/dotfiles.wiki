@@ -15,6 +15,8 @@ The following commands are to be run as _root_.
 
     dpkg-reconfigure locales
     echo LANG="en_US.UTF-8" > /etc/default/locale
+    sudo locale-gen fr_FR fr_FR.UTF-8
+    sudo update-locale
 
 ## Set timezone
 
