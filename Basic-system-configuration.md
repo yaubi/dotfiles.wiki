@@ -112,8 +112,7 @@ Version changes every day:
 
 ## Generate asymetric key for root
 
-    ssh-keygen
-
+    ssh-keygen -f /root/.ssh/id_rsa -N '' -q
 
 ## Manage users
 
