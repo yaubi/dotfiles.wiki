@@ -68,12 +68,12 @@ Version changes every day:
 ## Install additional tools and librairies
 
     apt-get install build-essential checkinstall libtool autoconf automake m4
-    apt-get install libxml++2.6-2 libxslt1-dev
+    apt-get install libxml++2.6-2v5 libxslt1-dev
     apt-get install python-software-properties python-dev
 
     apt-get install tmux vim tree links gridsite-clients
     apt-get install rand uuid bc silversearcher-ag colordiff xmlstarlet zip 
-    apt-get install htop procps iotop ncdu udisks smartmontools nmap
+    apt-get install htop procps iotop ncdu smartmontools nmap
     apt-get install git mercurial subversion
 
     apt-get install postfix postgresql-client sqlite3
