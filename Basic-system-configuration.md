@@ -1,6 +1,6 @@
 # Basic system configuration
 
-The following commands are to be run as _root_.
+The following commands are to be run as _`root`_.
 
 ## Version control configuration files
 
@@ -166,6 +166,10 @@ Get some useful scripts
     SCRIPT=/root/bin/mail_rsync_output.sh
     wget https://raw.github.com/yaubi/dotfiles/master/bin/mail_rsync_output.sh -O $SCRIPT
     chmod +x $SCRIPT
+
+Create empty rsync exclusion file for `root`:
+
+    touch /root/.rsync_exclude
 
 Create a file `/etc/cron.d/backup` with the following content:
 
