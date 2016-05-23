@@ -25,7 +25,7 @@ Create initial commit for `/usr/local/etc/`:
     git add --all
     git commit --message='' --allow-empty-message --allow-empty
 
-Version changes every day:
+Save configuration changes every day:
 
     cat << EOF > /etc/cron.d/versioning
     0 0 * * * root cd /etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
