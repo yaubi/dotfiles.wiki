@@ -81,13 +81,19 @@ Save configuration changes every day:
     apt-get install htop procps iotop ncdu smartmontools nmap
     apt-get install git mercurial subversion
 
-    apt-get install postfix postgresql-client sqlite3
+    apt-get install postgresql-client sqlite3
 
-## Increase attachment size limit to 25MB
+## Allow to send emails
+
+Install an SMTP server:
+
+    apt-get install postfix
+
+Increase attachment size limit to 25MB:
 
     echo "message_size_limit = 26214400" >> /etc/postfix/main.cf
 
-## Set mail forwarding for root
+Set mail forwarding for root:
 
     echo "${USER}@${HOSTNAME}" > /root/.forward
 
