@@ -4,16 +4,18 @@ The following commands are to be run as _root_.
 
 ## Version control configuration files
 
-Setup git for root:
+Setup git for `root`:
 
-    git config --global user.email "root@$(hostname)"
-    git config --global user.name "root"
+    git config --global user.email "${USER}@${HOSTNAME}"
+    git config --global user.name "${USER}"
 
-Create initial commits:
+Create initial commit for `/etc/`:
 
     cd /etc
     git init
     git commit --message='' --allow-empty-message --allow-empty
+
+Create initial commit for `/usr/local/etc/`:
 
     cd /usr/local/etc
     git init
@@ -21,8 +23,7 @@ Create initial commits:
 
 Version changes every day:
 
-    cat <<EOF >> /etc/cron.d/backup
-    # System configuration revision control
+    cat << EOF > /etc/cron.d/versioning
     0 0 * * * root cd /etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
     0 0 * * * root cd /usr/local/etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
     EOF
@@ -168,17 +169,19 @@ Get some useful scripts
 
 Create a file `/etc/cron.d/backup` with the following content:
 
+    cat << EOF > /etc/cron.d/backup
     MAILTO='root'
     MAIL='/root/bin/mail_rsync_output.sh'
     RSYNC='/usr/bin/rsync --archive --compress --delete-excluded --verbose --stats --human-readable'
     HOST='hostname:/var/backups/<hostname>'
 
-    0 0 * * * root $RSYNC /etc/                  $HOST/etc/ | $MAIL -s '/etc/' $MAILTO
-    0 0 * * * root $RSYNC /usr/local/etc/        $HOST/usr/local/etc/ | $MAIL -s '/usr/local/etc/' $MAILTO
-    0 0 * * * root $RSYNC /var/lib/apt/          $HOST/var/lib/apt/ | $MAIL -s '/var/lib/apt/' $MAILTO
-    0 0 * * * root $RSYNC /var/lib/dpkg/         $HOST/var/lib/dpkg/ | $MAIL -s '/var/lib/dpkg/' $MAILTO
-    0 0 * * * root $RSYNC /var/log/              $HOST/var/log/ | $MAIL -s '/var/log/' $MAILTO
-    0 0 * * * root $RSYNC /root/                 $HOST/root/ --exclude-from=/root/.rsync_exclude | $MAIL -s '/root/' $MAILTO
+    0 0 * * * root \$RSYNC /etc/                  \$HOST/etc/ | $MAIL -s '/etc/' $MAILTO
+    0 0 * * * root \$RSYNC /usr/local/etc/        \$HOST/usr/local/etc/ | $MAIL -s '/usr/local/etc/' $MAILTO
+    0 0 * * * root \$RSYNC /var/lib/apt/          \$HOST/var/lib/apt/ | $MAIL -s '/var/lib/apt/' $MAILTO
+    0 0 * * * root \$RSYNC /var/lib/dpkg/         \$HOST/var/lib/dpkg/ | $MAIL -s '/var/lib/dpkg/' $MAILTO
+    0 0 * * * root \$RSYNC /var/log/              \$HOST/var/log/ | $MAIL -s '/var/log/' $MAILTO
+    0 0 * * * root \$RSYNC /root/                 \$HOST/root/ --exclude-from=/root/.rsync_exclude | $MAIL -s '/root/' $MAILTO
+    EOF
 
 Update as needed and test it
 
