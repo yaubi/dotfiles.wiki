@@ -95,7 +95,7 @@ Increase attachment size limit to 25MB:
 
 Set mail forwarding for root:
 
-    echo "${USER}@${HOSTNAME}" > /root/.forward
+    echo "$(grep 1000 /etc/passwd | cut -d':' -f1)" | tee /root/.forward
 
 ## Disable inode access time recording
 
