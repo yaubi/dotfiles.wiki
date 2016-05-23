@@ -15,7 +15,7 @@ Make Oracle Java 8 the default:
     sudo update-java-alternatives -s java-8-oracle
 
     cd /usr/lib/jvm
-    sudo rm default-java
+    sudo rm -f default-java
     sudo ln -s java-8-oracle/ default-java
 
 Check version of Java is correct:
