@@ -2,6 +2,31 @@
 
 The following commands are to be run as _root_.
 
+## Version control configuration files
+
+Setup git for root:
+
+    git config --global user.email "root@$(hostname)"
+    git config --global user.name "root"
+
+Create initial commits:
+
+    cd /etc
+    git init
+    git commit --message='' --allow-empty-message --allow-empty
+
+    cd /usr/local/etc
+    git init
+    git commit --message='' --allow-empty-message --allow-empty
+
+Version changes every day:
+
+    cat <<EOF >> /etc/cron.d/backup
+    # System configuration revision control
+    0 0 * * * root cd /etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
+    0 0 * * * root cd /usr/local/etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
+    EOF
+
 ## Disable Mot-Of-The-Day
 
     sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
@@ -13,7 +38,6 @@ The following commands are to be run as _root_.
 
 ## Set locales
 
-    dpkg-reconfigure locales
     echo LANG="en_US.UTF-8" > /etc/default/locale
     sudo locale-gen fr_FR fr_FR.UTF-8
     sudo update-locale
@@ -128,21 +152,6 @@ Give group read access to home directory
 Protect critical files
 
     chmod -Rf go-rwxs $HOME/.ssh/ $HOME/.pgpass
-
-
-## Version control configuration
-
-    cd /etc
-    git init
-
-    cd /usr/local/etc
-    git init
-
-Create a file `/etc/cron.d/backup` with the following content:
-
-    # System configuration revision control
-    0 0 * * * root cd /etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
-    0 0 * * * root cd /usr/local/etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
 
 ## Configure backups
 
