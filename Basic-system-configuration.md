@@ -1,6 +1,8 @@
 # Basic system configuration
 
-The following commands are to be run as _`root`_.
+**The following commands are to be run as `root`.**
+
+    sudo su -
 
 ## Version control configuration files
 
@@ -196,64 +198,68 @@ Update as needed and test it
 
 ## Firewall
 
-<pre>
-cat > /etc/init.d/firewall.sh
-(copy-paste file below, then Ctrl+d)
-chmod +x /etc/init.d/firewall.sh
-update-rc.d firewall.sh defaults
-</pre>
+Create firewall initialization script:
 
-<pre>
-#!/usr/bin/env sh
-# Set firewall rules
-
-FILEPATH=/etc/iptables.rules
-
-if [ "$1" = "save" ]; then
-    /sbin/iptables-save > $FILEPATH
-    echo "Firewall rules saved to $FILEPATH..."
-    exit
-fi
-
-if [ "$1" = "restore" ]; then
-    /sbin/iptables-restore &lt; $FILEPATH
-    echo "Firewall rules restored from $FILEPATH..."
-    exit
-fi
-
-if [ "$1" = "status" ]; then
+    cat << EOF > /etc/init.d/firewall.sh
+    #!/usr/bin/env sh
+    # Set firewall rules
+    
+    FILEPATH=/etc/iptables.rules
+    
+    if [ "$1" = "save" ]; then
+        /sbin/iptables-save > $FILEPATH
+        echo "Firewall rules saved to $FILEPATH..."
+        exit
+    fi
+    
+    if [ "$1" = "restore" ]; then
+        /sbin/iptables-restore &lt; $FILEPATH
+        echo "Firewall rules restored from $FILEPATH..."
+        exit
+    fi
+    
+    if [ "$1" = "status" ]; then
+        iptables -L
+        exit
+    fi
+    
+    # Flush all existing rules
+    iptables -P INPUT ACCEPT
+    iptables -F
+    
+    if [ "$1" = "stop" ]; then
+        echo "Firewall disabled."
+        exit
+    fi
+    
+    # Set default policy to DROP
+    iptables -P INPUT DROP
+    
+    # Accept all connections from loopback interface
+    iptables -A INPUT -i lo -j ACCEPT
+    
+    # Accept all traffic from existing connections
+    iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+    
+    # ICMP (ping)
+    iptables -A INPUT -p icmp --icmp-type 8 -j ACCEPT
+    
+    # SSH
+    iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+    
+    # Show current rules
     iptables -L
-    exit
-fi
-
-# Flush all existing rules
-iptables -P INPUT ACCEPT
-iptables -F
-
-if [ "$1" = "stop" ]; then
-    echo "Firewall disabled."
-    exit
-fi
-
-# Set default policy to DROP
-iptables -P INPUT DROP
-
-# Accept all connections from loopback interface
-iptables -A INPUT -i lo -j ACCEPT
-
-# Accept all traffic from existing connections
-iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
-
-# ICMP (ping)
-iptables -A INPUT -p icmp --icmp-type 8 -j ACCEPT
-
-# SSH
-iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-
-# Show current rules
-iptables -L
-
 </pre>
+
+Make this script run at startup:
+
+    chmod +x /etc/init.d/firewall.sh
+    update-rc.d firewall.sh defaults
+
+Apply default firewall configuration now:
+
+    /etc/init.d/firewall.sh
+    /etc/init.d/firewall.sh save
 
 ## Reboot
 
