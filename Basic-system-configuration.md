@@ -84,7 +84,7 @@ Version changes every day:
 
 ## Set mail forwarding for root
 
-    echo "<user>@<domain>" > /root/.forward
+    echo "${USER}@${HOSTNAME}" > /root/.forward
 
 ## Disable inode access time recording
 
