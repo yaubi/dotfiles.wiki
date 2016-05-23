@@ -15,12 +15,14 @@ Create initial commit for `/etc/`:
 
     cd /etc
     git init
+    git add --all
     git commit --message='' --allow-empty-message --allow-empty
 
 Create initial commit for `/usr/local/etc/`:
 
     cd /usr/local/etc
     git init
+    git add --all
     git commit --message='' --allow-empty-message --allow-empty
 
 Version changes every day:
