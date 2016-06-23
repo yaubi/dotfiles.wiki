@@ -9,9 +9,10 @@
     REPOSITORY_NAME="$(basename !$)"
     REPOSITORY_PATH="${BASEPATH}/$REPOSITORY_NAME"
 
+    HOSTNAME="$(hostname --fqdn)"
     echo "Add this remote to you repository clone:"
-    echo "    git remote add private ${REPOSITORY_PATH}" 
+    echo "    git remote add private ${HOSTNAME}:${REPOSITORY_PATH}" 
 
 ### On the client side:
 
-    git remote add ananas ananas:${REPOSITORY_PATH}
+    git remote add ananas ananas:/srv/repositories/dotfiles.git
