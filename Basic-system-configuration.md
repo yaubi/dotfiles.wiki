@@ -194,6 +194,7 @@ Create a file `/etc/cron.d/backup` with the following content:
     0 0 * * * root \$RSYNC /var/lib/apt/          \$HOST/var/lib/apt/ | \$MAIL -s '/var/lib/apt/' \$MAILTO
     0 0 * * * root \$RSYNC /var/lib/dpkg/         \$HOST/var/lib/dpkg/ | \$MAIL -s '/var/lib/dpkg/' \$MAILTO
     0 0 * * * root \$RSYNC /var/log/              \$HOST/var/log/ | \$MAIL -s '/var/log/' \$MAILTO
+    0 0 * * * root \$RSYNC /var/spool/cron        \$HOST/var/spool/cron/ | \$MAIL -s '/var/spool/cron' \$MAILTO
     0 0 * * * root \$RSYNC /root/                 \$HOST/root/ --exclude-from=/root/.rsync_exclude | \$MAIL -s '/root/' \$MAILTO
     EOF
 
