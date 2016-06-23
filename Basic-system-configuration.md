@@ -43,7 +43,7 @@ Save configuration changes every day:
 
 ## Set locales
 
-    echo LANG="en_US.UTF-8" > /etc/default/locale
+    echo LANG="en_US.UTF-8" | sudo tee /etc/default/locale
     sudo locale-gen fr_FR fr_FR.UTF-8
     sudo update-locale
 
