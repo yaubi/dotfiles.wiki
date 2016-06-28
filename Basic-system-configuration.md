@@ -256,6 +256,11 @@ Create firewall initialization script:
     # SSH
     iptables -A INPUT -p tcp --dport 22 -j ACCEPT
     
+    # HTTP
+    iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+    iptables -A INPUT -p tcp --dport 8000 -j ACCEPT
+    iptables -A INPUT -p tcp --dport 8080 -j ACCEPT
+
     # Show current rules
     iptables -L
 </pre>
