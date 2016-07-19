@@ -101,7 +101,7 @@ Set mail forwarding for root:
 
 Test sending a mail
 
-    mail yoann.aubineau@gmail.com -s 'Test email' << 'EOF'
+    mail -s 'Test email' yoann.aubineau@gmail.com << 'EOF'
     This is a test.
     EOF
 
