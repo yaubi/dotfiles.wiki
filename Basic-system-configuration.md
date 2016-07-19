@@ -113,6 +113,7 @@ Add `noatime` option to root filesystem configuration in `/etc/fstab`:
     OPTION_TO_INSERT='noatime'
     ROOT_FS_LINE_REGEXP='^\([[:graph:]]\+root[[:blank:]]\+/[[:blank:]]\+[[:graph:]]\+[[:blank:]]\+\)\(.\+\)$'
     sed "/\b${OPTION_TO_INSERT}\b/! s|${ROOT_FS_LINE_REGEXP}|\1${OPTION_TO_INSERT},\2|g" -i /etc/fstab
+    grep ${ROOT_FS_LINE_REGEXP} /etc/fstab
 
 Remount all filesystems:
 
@@ -129,6 +130,7 @@ Add `acl` option to root filesystem configuration in `/etc/fstab`:
     OPTION_TO_INSERT='acl'
     ROOT_FS_LINE_REGEXP='^\([[:graph:]]\+root[[:blank:]]\+/[[:blank:]]\+[[:graph:]]\+[[:blank:]]\+\)\(.\+\)$'
     sed "/\b${OPTION_TO_INSERT}\b/! s|${ROOT_FS_LINE_REGEXP}|\1${OPTION_TO_INSERT},\2|g" -i /etc/fstab
+    grep ${ROOT_FS_LINE_REGEXP} /etc/fstab
 
 Remount all filesystems:
 
