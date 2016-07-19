@@ -27,7 +27,7 @@ Create initial commit for `/usr/local/etc/`:
 
 Save configuration changes every day:
 
-    cat << EOF > /etc/cron.d/versioning
+    cat << 'EOF' > /etc/cron.d/versioning
     0 0 * * * root cd /etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
     0 0 * * * root cd /usr/local/etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
     EOF
@@ -183,7 +183,7 @@ Create empty rsync exclusion file for `root`:
 
 Create a file `/etc/cron.d/backup` with the following content:
 
-    cat << EOF > /etc/cron.d/backup
+    cat << 'EOF' > /etc/cron.d/backup
     MAILTO='root'
     MAIL='/root/bin/mail_rsync_output.sh'
     RSYNC='/usr/bin/rsync --archive --compress --delete-excluded --verbose --stats --human-readable'
@@ -209,7 +209,7 @@ Update as needed and test it
 
 Create firewall initialization script:
 
-    cat << EOF > /etc/init.d/firewall.sh
+    cat << 'EOF' > /etc/init.d/firewall.sh
     #!/usr/bin/env sh
     # Set firewall rules
     
@@ -263,6 +263,7 @@ Create firewall initialization script:
 
     # Show current rules
     iptables -L
+    EOF
 </pre>
 
 Make this script run at startup:
