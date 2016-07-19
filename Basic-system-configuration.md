@@ -17,6 +17,7 @@ Create initial commit for `/etc/`:
     git init
     git add --all
     git commit --message='' --allow-empty-message --allow-empty
+    cd -
 
 Create initial commit for `/usr/local/etc/`:
 
@@ -24,6 +25,7 @@ Create initial commit for `/usr/local/etc/`:
     git init
     git add --all
     git commit --message='' --allow-empty-message --allow-empty
+    cd -
 
 Save configuration changes every day:
 
