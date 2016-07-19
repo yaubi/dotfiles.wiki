@@ -108,13 +108,30 @@ Test sending a mail
 
 ## Disable inode access time recording
 
-    vim /etc/fstab  # add noatime option on applicable volumes
+Add `noatime` option to root filesystem configuration in `/etc/fstab`:
+
+    OPTION_TO_INSERT='noatime'
+    ROOT_FS_LINE_REGEXP='^\([[:graph:]]\+root[[:blank:]]\+/[[:blank:]]\+[[:graph:]]\+[[:blank:]]\+\)\(.\+\)$'
+    sed "/\b${OPTION_TO_INSERT}\b/! s|${ROOT_FS_LINE_REGEXP}|\1${OPTION_TO_INSERT},\2|g" -i /etc/fstab
+
+Remount all filesystems:
+
     mount --all -o remount
 
 ## Enable ACL
 
+Install ACL-related utilities:
+
     apt-get install --yes acl
-    vim /etc/fstab  # add acl option on applicable volumes
+
+Add `acl` option to root filesystem configuration in `/etc/fstab`:
+
+    OPTION_TO_INSERT='acl'
+    ROOT_FS_LINE_REGEXP='^\([[:graph:]]\+root[[:blank:]]\+/[[:blank:]]\+[[:graph:]]\+[[:blank:]]\+\)\(.\+\)$'
+    sed "/\b${OPTION_TO_INSERT}\b/! s|${ROOT_FS_LINE_REGEXP}|\1${OPTION_TO_INSERT},\2|g" -i /etc/fstab
+
+Remount all filesystems:
+
     mount --all -o remount
 
 ## Share some directories between `adm` members
