@@ -45,9 +45,9 @@ Save configuration changes every day:
 
 ## Set locales to `en_US.UTF-8`
 
-    echo LANG="en_US.UTF-8" | sudo tee /etc/default/locale
-    sudo locale-gen fr_FR fr_FR.UTF-8
-    sudo update-locale
+    echo -e 'LANG=en_US.UTF-8\nLC_ALL=en_US.UTF-8' | tee /etc/default/locale
+    locale-gen fr_FR fr_FR.UTF-8
+    update-locale
 
 ## Set timezone to `Europe/Paris`
 
