@@ -34,22 +34,22 @@ Save configuration changes every day:
     0 0 * * * root cd /usr/local/etc/ && (git add --all . && git commit --message='' --allow-empty-message) 1>/dev/null 2>&1 || true
     EOF
 
-## Disable Mot-Of-The-Day
+## Disable Mot-Of-The-Day showing at login
 
     sed -i 's/^\(.*pam_motd.so.*\)$/#\1/' /etc/pam.d/sshd
     mv /etc/motd /etc/motd.bkp 2>/dev/null
 
-## Disable additional ttys
+## Disable additional ttys (optional)
 
     sed -i 's/^ACTIVE_CONSOLES="\/dev\/tty\[1-6\]"/ACTIVE_CONSOLES="\/dev\/tty1"/' /etc/default/console-setup
 
-## Set locales
+## Set locales to `en_US.UTF-8`
 
     echo LANG="en_US.UTF-8" | sudo tee /etc/default/locale
     sudo locale-gen fr_FR fr_FR.UTF-8
     sudo update-locale
 
-## Set timezone
+## Set timezone to `Europe/Paris`
 
     echo "Europe/Paris" > /etc/timezone
     dpkg-reconfigure --frontend noninteractive tzdata
@@ -98,6 +98,13 @@ Increase attachment size limit to 25MB:
 Set mail forwarding for root:
 
     echo "$(grep 1000 /etc/passwd | cut -d':' -f1)" | tee /root/.forward
+
+Test sending a mail
+
+    mail yoann.aubineau@gmail.com -s 'Test email' << 'EOF'
+    This is a test.
+    EOF
+
 
 ## Disable inode access time recording
 
