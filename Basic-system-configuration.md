@@ -54,7 +54,7 @@ Save configuration changes every day:
 
 ## Sync date and time
 
-    apt-get install ntp
+    apt-get install --yes ntp
     sed -i 's/\t\tlock_ntpdate/\t\tntpdate ntp.ubuntu.com \&\& hwclock --systohc  \# for supended virtual machine\n\t\tlock_ntpdate/' /etc/init.d/ntp
     echo '/usr/sbin/ntpdate ntp.ubuntu.com' | tee /etc/cron.d/ntpdate
     chmod +x /etc/cron.d/ntpdate
@@ -67,27 +67,27 @@ Save configuration changes every day:
 
 ## Get notified by mail every sunday when updates are available
 
-    apt-get install apticron
+    apt-get install --yes apticron
     sed -i 's/^.*root/* * * * 0 root/' /etc/cron.d/apticron
 
 ## Install additional tools and librairies
 
-    apt-get install build-essential checkinstall libtool autoconf automake m4
-    apt-get install libxml++2.6-2v5 libxslt1-dev
-    apt-get install python-software-properties python-dev
+    apt-get install --yes build-essential checkinstall libtool autoconf automake m4
+    apt-get install --yes libxml++2.6-2v5 libxslt1-dev
+    apt-get install --yes python-software-properties python-dev
 
-    apt-get install tmux vim tree links gridsite-clients
-    apt-get install rand uuid bc silversearcher-ag colordiff xmlstarlet zip 
-    apt-get install htop procps iotop ncdu smartmontools nmap
-    apt-get install git mercurial subversion
+    apt-get install --yes tmux vim tree links gridsite-clients
+    apt-get install --yes rand uuid bc silversearcher-ag colordiff xmlstarlet zip 
+    apt-get install --yes htop procps iotop ncdu smartmontools nmap
+    apt-get install --yes git mercurial subversion
 
-    apt-get install postgresql-client sqlite3
+    apt-get install --yes postgresql-client sqlite3
 
 ## Allow to send emails
 
 Install an SMTP server:
 
-    apt-get install postfix
+    apt-get install --yes postfix
 
 Increase attachment size limit to 25MB:
 
@@ -104,7 +104,7 @@ Set mail forwarding for root:
 
 ## Enable ACL
 
-    apt-get install acl
+    apt-get install --yes acl
     vim /etc/fstab  # add acl option on applicable volumes
     mount --all -o remount
 
