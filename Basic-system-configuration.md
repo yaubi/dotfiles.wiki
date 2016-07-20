@@ -74,7 +74,7 @@ Save configuration changes every day:
 
 ## Install additional tools and librairies
 
-    apt-get install --yes build-essential checkinstall libtool autoconf automake m4
+    apt-get install --yes build-essential checkinstall libtool autoconf automake m4 pkg-config
     apt-get install --yes libxml++2.6-2v5 libxslt1-dev
     apt-get install --yes python-software-properties python-dev
 
