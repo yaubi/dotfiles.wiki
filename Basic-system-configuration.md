@@ -70,7 +70,7 @@ Save configuration changes every day:
 ## Get notified by mail every sunday when updates are available
 
     apt-get install --yes apticron
-    sed -i 's/^.*root/* * * * 0 root/' /etc/cron.d/apticron
+    sed -i 's/^.*root/0 0 * * 0 root/' /etc/cron.d/apticron
 
 ## Install additional tools and librairies
 
